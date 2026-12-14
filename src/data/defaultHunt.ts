@@ -1,16 +1,16 @@
 import { ClueMeta, HuntConfig, HuntProgress, LegendaryKeyMeta, ShayariItem } from '../types/hunt';
 
 export const HUNT_IMAGES = {
-  heroChest: '/src/assets/images/khazana_hero_chest_1796827764853.jpg',
-  treasureMap: '/src/assets/images/khazana_treasure_map_1796827765774.jpg',
-  lanternChamber: '/src/assets/images/khazana_lantern_chamber_1796827766120.jpg',
-  keepsakePostcard: '/src/assets/images/khazana_keepsake_postcard_1796827767844.jpg',
-  grandVault: '/src/assets/images/khazana_grand_vault_1796827767844.jpg',
-  palaceGateway: '/src/assets/images/khazana_palace_gateway_1796916692470.jpg',
-  royalEnvelope: '/src/assets/images/khazana_royal_envelope_1796916692752.jpg',
-  mehfilNight: '/src/assets/images/khazana_mehfil_night_1796916690482.jpg',
-  astrolabeChamber: '/src/assets/images/khazana_astrolabe_chamber_1796919976753.jpg',
-  vaultMechanism: '/src/assets/images/khazana_vault_mechanism_1796919976842.jpg',
+  heroChest: './src/assets/images/khazana_hero_chest_1796827764853.jpg',
+  treasureMap: './src/assets/images/khazana_treasure_map_1796827765774.jpg',
+  lanternChamber: './src/assets/images/khazana_lantern_chamber_1796827766120.jpg',
+  keepsakePostcard: './src/assets/images/khazana_keepsake_postcard_1796827767844.jpg',
+  grandVault: './src/assets/images/khazana_grand_vault_1796827767844.jpg',
+  palaceGateway: './src/assets/images/khazana_palace_gateway_1796916692470.jpg',
+  royalEnvelope: './src/assets/images/khazana_royal_envelope_1796916692752.jpg',
+  mehfilNight: './src/assets/images/khazana_mehfil_night_1796916690482.jpg',
+  astrolabeChamber: './src/assets/images/khazana_astrolabe_chamber_1796919976753.jpg',
+  vaultMechanism: './src/assets/images/khazana_vault_mechanism_1796919976842.jpg',
 } as const;
 
 export const LEGENDARY_KEYS: LegendaryKeyMeta[] = [
@@ -455,7 +455,7 @@ export function createDefaultConfig(): HuntConfig {
       'Tablet VII: Listen closely to the echoing lanterns—rhythm opens what force cannot.',
       'Tablet VIII: Bring all nine named keys one by one to the 3D chest to uncover the true secret.',
     ],
-    finaleVideoUrl: '/videos/royal-birthday-reel.mp4',
+    finaleVideoUrl: './videos/royal-birthday-reel.mp4',
     videos: [
       {
         id: 'reel-1',
