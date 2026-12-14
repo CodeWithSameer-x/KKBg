@@ -1,0 +1,8 @@
+{
+  "name": "KKBG",
+  "description": "An interactive 3D royal mystery adventure with twelve sealed palace chambers, hidden archive reels, and nine legendary keys waiting to unlock the forbidden vault.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

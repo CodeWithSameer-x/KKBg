@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-velvet: #09070f;
+  --color-velvet-surface: #14101d;
+  --color-velvet-raised: #1e172a;
+  --color-parchment: #faf2e1;
+  --color-parchment-ink: #201710;
+  --color-gold: #eab954;
+  --color-gold-deep: #b88424;
+  --color-crimson: #d84b68;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #07050e;
+    color: #f7f1e5;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #07050e;
+    color: #f7f1e5;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #eab954;
+    outline-offset: 2px;
+  }
+}
+
+/* Warm royal brass surface translucent over the live 3D movie world */
+.royal-surface {
+  background: linear-gradient(180deg, rgba(22, 16, 34, 0.88) 0%, rgba(13, 9, 22, 0.93) 100%);
+  border: 1px solid rgba(234, 185, 84, 0.24);
+}
+
+.parchment-sheet {
+  background: radial-gradient(circle at 20% 15%, #fffaf0 0%, #f8eed9 60%, #eedebe 100%);
+  color: #201710;
+  border: 1px solid rgba(184, 132, 36, 0.35);
+}
+
+@keyframes gentle-flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.96;
+  }
+  35% {
+    transform: scale(1.06, 0.96) rotate(1.5deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.95, 1.05) rotate(-1.5deg);
+    opacity: 0.9;
+  }
+}
+
+.animate-candle-flame {
+  animation: gentle-flicker 1.9s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Warm royal obsidian scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09070f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e2440;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #473761;
+}
