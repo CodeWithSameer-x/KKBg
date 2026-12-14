@@ -109,6 +109,11 @@ export function CinematicMovieIntro({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ seekerName: safeName }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        // Static deployment (e.g., GitHub Pages) without backend API — use built-in KKBG archive script cleanly
+        return;
+      }
       const json = (await res.json()) as {
         ok?: boolean;
         data?: MysteryPrologueData;
@@ -119,6 +124,10 @@ export function CinematicMovieIntro({
       }
       setPrologue(json.data);
     } catch (err: unknown) {
+      if (err instanceof SyntaxError) {
+        // Non-JSON static 404 fallback
+        return;
+      }
       setGeminiError(
         err instanceof Error ? err.message : 'Unable to reach Gemini prologue service.'
       );
@@ -399,13 +408,13 @@ export function CinematicMovieIntro({
           className="pointer-events-none absolute inset-0 z-20 h-full w-full"
         />
 
-        {/* Cinema Vignette */}
+        {/* Cinema Vignette (kept strictly behind scene text so titles stay radiant and crisp) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10"
+          className="pointer-events-none absolute inset-0 z-[5]"
           style={{
             background:
-              'radial-gradient(ellipse at center, rgba(0,0,0,0.06) 30%, rgba(0,0,0,0.86) 100%)',
+              'radial-gradient(ellipse at center, rgba(0,0,0,0.04) 36%, rgba(0,0,0,0.78) 100%)',
           }}
         />
 
@@ -524,19 +533,19 @@ export function CinematicMovieIntro({
             </motion.div>
           )}
 
-          {/* SCENE 3: Rapid Suspense-Thriller Flash Cuts */}
+          {/* SCENE 3: Suspense-Thriller Mystery Slides */}
           {scene === 'FLASH_CUTS' && (
             <motion.div
               key={`flash-${flashIndex}`}
-              initial={{ opacity: 0.25, scale: 1.12 }}
+              initial={{ opacity: 0.45, scale: 1.08 }}
               animate={{
                 opacity: 1,
-                scale: 1.02,
-                x: [0, -4, 4, -2, 0],
+                scale: 1.01,
+                x: [0, -3, 3, -1, 0],
               }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="relative flex h-full w-full items-center justify-center overflow-hidden"
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 flex h-full w-full items-center justify-center overflow-hidden"
             >
               <img
                 src={flashFrames[flashIndex].img}
